@@ -4,6 +4,16 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Hotel Plaza — Andalgalá, Catamarca</title>
+<meta name="description" content="Hotel Plaza en Andalgalá, Catamarca. Habitaciones cómodas, desayuno, cochera y pileta en el centro de la ciudad. Consultá disponibilidad y reservá por WhatsApp.">
+<meta name="theme-color" content="#D8BF93">
+<!-- Vista previa al compartir el link (WhatsApp, Facebook, etc.).
+     Si cambia el dominio de la página, actualizar las 2 URLs de abajo. -->
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_AR">
+<meta property="og:title" content="Hotel Plaza — Andalgalá, Catamarca">
+<meta property="og:description" content="Hospitalidad que nos une. Consultá disponibilidad y reservá por WhatsApp.">
+<meta property="og:url" content="https://hotel-plaza-andalgala.vercel.app/">
+<meta property="og:image" content="https://hotel-plaza-andalgala.vercel.app/images/foto1.jpg">
 <link rel="icon" type="image/png" href="images/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -96,8 +106,6 @@
   }
   .btn-ghost:hover{ background: var(--dusk); color: var(--plaster-soft); }
 
-  .nav-cta{ display:flex; }
-  .menu-toggle{ display:none; }
 
   .lang-toggle{
     display:flex; align-items:center; gap:2px;
@@ -170,7 +178,6 @@
   .hero-stat .l{ font-size:0.82rem; color: rgba(244,235,217,0.65); margin-top:2px; }
 
   .hero-art{ position:relative; z-index:3; }
-  .hero-logo{ width:100%; height:auto; max-width: 420px; display:block; margin: 0 auto; }
 
   .mountains{
     position:absolute; left:0; right:0; bottom:-2px; z-index:2;
@@ -370,49 +377,9 @@
   }
   .booking-error.show{ display:block; }
 
-  .booking-results{ margin-top: 34px; display:none; }
-  .booking-results.show{ display:block; }
-  .booking-results-head{
-    font-size:0.88rem; color: rgba(244,235,217,0.7); margin-bottom:18px;
-  }
-  .booking-loading{
-    display:none; align-items:center; gap:10px; margin-top:28px;
-    font-size:0.9rem; color: rgba(244,235,217,0.7);
-  }
-  .booking-loading.show{ display:flex; }
-  .spinner{
-    width:16px; height:16px; border-radius:50%;
-    border: 2px solid rgba(244,235,217,0.18); border-top-color: var(--ochre);
-    animation: spin .7s linear infinite;
-  }
-  @keyframes spin{ to{ transform: rotate(360deg); } }
-
-  .room-grid{
-    display:grid; grid-template-columns: repeat(2, 1fr); gap: 16px;
-  }
-  .room-card{
-    border: 1.5px solid rgba(244,235,217,0.14);
-    border-radius: 16px;
-    padding: 22px;
-    background: #4A3218;
-    display:flex; flex-direction:column; gap:10px;
-  }
-  .room-card.unavailable{ opacity:0.55; }
-  .room-card-top{ display:flex; justify-content:space-between; align-items:flex-start; gap:10px; }
-  .room-card h4{ font-family:'Fraunces',serif; font-weight:500; font-size:1.15rem; color: var(--plaster-soft); }
-  .room-price{ font-size:0.88rem; color: rgba(244,235,217,0.72); }
-  .badge{
-    font-size:0.72rem; font-weight:700; letter-spacing:0.03em; text-transform:uppercase;
-    padding: 5px 11px; border-radius:999px; white-space:nowrap;
-  }
-  .badge.available{ background: rgba(201,138,62,0.18); color: var(--ochre); }
-  .badge.unavailable{ background: rgba(240,169,138,0.14); color: #F0A98A; }
-  .room-card p.desc{ font-size:0.88rem; color: rgba(244,235,217,0.72); line-height:1.5; }
-  .room-card .btn{ margin-top:6px; align-self:flex-start; padding:10px 18px; font-size:0.86rem; }
 
   @media (max-width: 760px){
     .booking-form{ grid-template-columns: 1fr; gap: 16px; }
-    .room-grid{ grid-template-columns: 1fr; }
     .booking-panel{ padding: 26px; }
     .booking-form .btn-primary{ width: 100%; }
   }
@@ -444,10 +411,6 @@
     display:flex; flex-direction:column; gap:14px;
   }
   .testimonial-card svg{ width:26px; height:26px; color: var(--ochre); }
-  .testimonial-quote{
-    font-family:'Fraunces', serif; font-style:italic; font-size:1.05rem;
-    color: var(--dusk); line-height:1.4;
-  }
   .testimonial-body{ font-size:0.92rem; line-height:1.6; color: var(--dusk-soft); }
   .testimonial-source{
     font-size:0.78rem; color: var(--dusk-soft); opacity:0.75;
@@ -477,8 +440,13 @@
   /* ---------- FOOTER ---------- */
   footer{ background: var(--dusk); color: rgba(244,235,217,0.6); padding: 48px 0 32px; }
   .footer-grid{ display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:20px; }
-  .footer-brand{ font-family:'Fraunces',serif; color: var(--plaster-soft); font-size:1.1rem; font-weight:600; }
-  .footer-copy{ font-size:0.85rem; margin-top:6px; }
+  .footer-copy{ font-size:0.85rem; }
+  .footer-mail{
+    display:inline-block;
+    margin-top:6px; font-size:0.85rem; color:inherit;
+    overflow-wrap:anywhere; transition: color .2s ease;
+  }
+  .footer-mail:hover{ color: var(--ochre); }
   .footer-links{ display:flex; gap:24px; font-size:0.88rem; }
   .footer-links a:hover{ color: var(--ochre); }
 
@@ -551,7 +519,7 @@
       <h1><span id="hero-verb" class="hero-verb">Descansá</span> <span data-i18n="hero_mid">a los</span><br><span data-i18n="hero_end">pies del</span> <em>Aconquija</em></h1>
       <p class="lead" data-i18n="hero_lead">Hotel Plaza es tu lugar de siempre en Andalgalá: habitaciones cálidas, atención de cerca y el centro de la ciudad a pasos de la puerta.</p>
       <div class="hero-ctas">
-        <a class="btn btn-primary" data-wa data-wa-es="Hola, quiero reservar una habitación en Hotel Plaza" data-wa-en="Hi, I'd like to book a room at Hotel Plaza" href="https://wa.me/5493835123456?text=Hola%2C%20quiero%20reservar%20una%20habitaci%C3%B3n%20en%20Hotel%20Plaza" target="_blank" rel="noopener">
+        <a class="btn btn-primary" data-wa data-wa-es="Hola, quiero reservar una habitación en Hotel Plaza" data-wa-en="Hi, I'd like to book a room at Hotel Plaza" href="https://wa.me/5493835505267?text=Hola%2C%20quiero%20reservar%20una%20habitaci%C3%B3n%20en%20Hotel%20Plaza" target="_blank" rel="noopener">
           <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.6.1-.2.3-.7.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6.1-.1.3-.3.4-.5.1-.1.2-.3.3-.4.1-.2 0-.3 0-.5 0-.1-.6-1.5-.8-2-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1.1 2.7c.1.2 1.9 2.9 4.6 4 .6.3 1.1.4 1.5.6.6.2 1.2.2 1.6.1.5-.1 1.7-.7 1.9-1.3.2-.6.2-1.2.2-1.3-.1-.1-.3-.2-.6-.3z"/><path d="M12 2C6.5 2 2 6.5 2 12c0 1.9.5 3.6 1.5 5.2L2 22l4.9-1.3c1.5.8 3.3 1.3 5.1 1.3 5.5 0 10-4.5 10-10S17.5 2 12 2zm0 18.2c-1.7 0-3.3-.5-4.7-1.3l-.3-.2-3.3.9.9-3.2-.2-.3C3.5 14.4 3 12.9 3 12c0-4.7 3.8-8.5 8.5-8.5S20 7.3 20 12s-4.3 8.2-8.5 8.2z"/></svg>
           <span data-i18n="btn_reserve_wa">Reservar por WhatsApp</span>
         </a>
@@ -724,7 +692,7 @@
     <div class="section-head fade-up">
       <span class="section-eyebrow" data-i18n="booking_eyebrow">Disponibilidad</span>
       <h2 data-i18n="booking_title">Consultá y reservá en un paso</h2>
-      <p data-i18n="booking_lead">Elegí las fechas y el tipo de habitación. Si está disponible, te llevamos directo a WhatsApp con el mensaje ya armado.</p>
+      <p data-i18n="booking_lead">Elegí las fechas y el tipo de habitación, y te llevamos directo a WhatsApp con el mensaje ya armado.</p>
     </div>
 
     <div class="booking-panel fade-up">
@@ -753,16 +721,7 @@
         </div>
         <button class="btn btn-primary" id="check-btn" type="button" data-i18n="btn_check">Consultar disponibilidad</button>
       </div>
-      <div class="booking-error" id="booking-error" data-i18n="error_incomplete">Completá la fecha de ingreso y la fecha de egreso para consultar.</div>
-
-      <div class="booking-loading" id="booking-loading">
-        <span class="spinner"></span> <span data-i18n="loading_text">Consultando disponibilidad...</span>
-      </div>
-
-      <div class="booking-results" id="booking-results">
-        <div class="booking-results-head" id="booking-results-head"></div>
-        <div class="room-grid" id="room-grid"></div>
-      </div>
+      <div class="booking-error" id="booking-error" role="alert"></div>
     </div>
   </div>
 </section>
@@ -771,7 +730,7 @@
   <div class="wrap">
     <h2 class="fade-up" data-i18n="cta_title">¿Preferís escribirnos directo?</h2>
     <p class="fade-up" data-i18n="cta_lead">También podés mandarnos un mensaje sin pasar por el buscador de arriba. Te respondemos enseguida.</p>
-    <a class="btn btn-primary fade-up" data-wa data-wa-es="Hola, quiero consultar disponibilidad en Hotel Plaza" data-wa-en="Hi, I'd like to check availability at Hotel Plaza" href="https://wa.me/5493835123456?text=Hola%2C%20quiero%20consultar%20disponibilidad%20en%20Hotel%20Plaza" target="_blank" rel="noopener">
+    <a class="btn btn-primary fade-up" data-wa data-wa-es="Hola, quiero consultar disponibilidad en Hotel Plaza" data-wa-en="Hi, I'd like to check availability at Hotel Plaza" href="https://wa.me/5493835505267?text=Hola%2C%20quiero%20consultar%20disponibilidad%20en%20Hotel%20Plaza" target="_blank" rel="noopener">
       <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.6.1-.2.3-.7.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6.1-.1.3-.3.4-.5.1-.1.2-.3.3-.4.1-.2 0-.3 0-.5 0-.1-.6-1.5-.8-2-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1.1 2.7c.1.2 1.9 2.9 4.6 4 .6.3 1.1.4 1.5.6.6.2 1.2.2 1.6.1.5-.1 1.7-.7 1.9-1.3.2-.6.2-1.2.2-1.3-.1-.1-.3-.2-.6-.3z"/><path d="M12 2C6.5 2 2 6.5 2 12c0 1.9.5 3.6 1.5 5.2L2 22l4.9-1.3c1.5.8 3.3 1.3 5.1 1.3 5.5 0 10-4.5 10-10S17.5 2 12 2zm0 18.2c-1.7 0-3.3-.5-4.7-1.3l-.3-.2-3.3.9.9-3.2-.2-.3C3.5 14.4 3 12.9 3 12c0-4.7 3.8-8.5 8.5-8.5S20 7.3 20 12s-4.3 8.2-8.5 8.2z"/></svg>
       <span data-i18n="cta_btn">Escribir al WhatsApp del hotel</span>
     </a>
@@ -812,7 +771,7 @@
         <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
         <span data-i18n="reviews_btn_google">Dejar mi opinión en Google</span>
       </a>
-      <a class="btn btn-ghost" data-wa data-wa-es="Hola, quiero dejarles mi opinión sobre mi estadía en Hotel Plaza" data-wa-en="Hi, I'd like to leave feedback about my stay at Hotel Plaza" href="https://wa.me/5493835123456?text=Hola%2C%20quiero%20dejarles%20mi%20opini%C3%B3n%20sobre%20mi%20estad%C3%ADa%20en%20Hotel%20Plaza" target="_blank" rel="noopener">
+      <a class="btn btn-ghost" data-wa data-wa-es="Hola, quiero dejarles mi opinión sobre mi estadía en Hotel Plaza" data-wa-en="Hi, I'd like to leave feedback about my stay at Hotel Plaza" href="https://wa.me/5493835505267?text=Hola%2C%20quiero%20dejarles%20mi%20opini%C3%B3n%20sobre%20mi%20estad%C3%ADa%20en%20Hotel%20Plaza" target="_blank" rel="noopener">
         <span data-i18n="reviews_btn_wa">Escribir por WhatsApp</span>
       </a>
     </div>
@@ -829,7 +788,7 @@
           <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
         </div>
         <p class="testimonial-body">Buenas tardes por medio del presente deseo agradecer muy especialmente la atención recibida de la encargada de la recepción Albita quien se esmeró para poder encontrar un lugar para poder alojarme en el hotel ya que no tenía reserva, además me solucionó la excursión a la mina, nos asesoró donde comer estuvo siempre a nuestra disposición. Que importante es tener personas como Albita que prestigian la empresa.</p>
-        <p class="testimonial-source"><span class="testimonial-name">Rodolfo Pérez Jáuregui</span><br>Reseña de Google</p>
+        <p class="testimonial-source"><span class="testimonial-name">Rodolfo Pérez Jáuregui</span><br><span data-i18n="review_source">Reseña de Google</span></p>
       </div>
       <div class="testimonial-card">
         <div class="testimonial-stars">
@@ -840,7 +799,7 @@
           <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
         </div>
         <p class="testimonial-body">Todo muy bien desde que llegas, la persona que nos recibió (Albita) muy agradable y colaboradora. La habitación hermosa y súper cómoda para 4 o 5 personas, tiene aire es muy amplia, los colchones híper cómodos! Cuenta c pileta y el desayuno lo sirven a la mesa.</p>
-        <p class="testimonial-source"><span class="testimonial-name">Fabiana Ortiz</span><br>Reseña de Google</p>
+        <p class="testimonial-source"><span class="testimonial-name">Fabiana Ortiz</span><br><span data-i18n="review_source">Reseña de Google</span></p>
       </div>
       <div class="testimonial-card">
         <div class="testimonial-stars">
@@ -851,7 +810,7 @@
           <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
         </div>
         <p class="testimonial-body">Típico Hotel de Pueblo, del Interior de nuestro país. Bien equipado, muy buena cochera, buen desayuno, camas cómodas y a media cuadra del centro. Muy buena relación Servicio/Precio. Recomendadísimo! Buena atención por parte de su personal!!</p>
-        <p class="testimonial-source"><span class="testimonial-name">Lucas Romano</span><br>Reseña de Google</p>
+        <p class="testimonial-source"><span class="testimonial-name">Lucas Romano</span><br><span data-i18n="review_source">Reseña de Google</span></p>
       </div>
     </div>
   </div>
@@ -861,8 +820,10 @@
 <footer>
   <div class="wrap footer-grid">
     <div>
-      <div class="footer-brand">Hotel Plaza</div>
       <div class="footer-copy">Andalgalá, Catamarca, Argentina</div>
+      <a class="footer-mail" href="mailto:hotelplazaandalgala1@hotmail.com">
+        hotelplazaandalgala1@hotmail.com
+      </a>
     </div>
     <div class="footer-links">
       <a href="#nosotros" data-i18n="nav_about">Nosotros</a>
@@ -886,75 +847,19 @@
   document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
 
   /* =========================================================================
-     DISPONIBILIDAD DE HABITACIONES
+     CONSULTA POR WHATSAPP
      -------------------------------------------------------------------------
-     Conectado al endpoint real de tu sistema de gestión:
+     No hay backend ni consulta de disponibilidad real: el formulario arma un
+     mensaje de WhatsApp personalizado con lo que eligió el huésped (fechas y
+     tipo de habitación) y abre el chat del hotel con el texto ya escrito.
+     El hotel responde con la disponibilidad.
 
-       POST http://localhost:5257/api/reservas/consultar-disponibilidad
-       Body: { "FechaIngreso": "2026-08-25", "FechaEgreso": "2026-08-28" }
-
-     ⚠️ "localhost" solo funciona en la computadora de tu compañero mientras
-     prueba el backend. Cuando lo suban a un hosting real (Azure, Railway,
-     Render, VPS, etc.) hay que cambiar API_BASE_URL de acá abajo por la
-     URL pública, por ejemplo: "https://api.hotelplaza.com".
-
-     El endpoint devuelve un array con SOLO las habitaciones disponibles
-     en esas fechas (no manda un campo "disponible: true/false" porque las
-     que no están libres directamente no vienen en la lista), con esta forma:
-
-       [{ "id":1, "piso":2, "numero":"204", "nombre":"Doble",
-          "capacidad":2, "precioPorNoche":22000, "descripcion":"..." }]
-
-     El filtro por tipo de habitación (Single/Doble/Matrimonial/Triple/
-     Cuádruple/Departamento/Suite Matrimonial/Suite Triple) NO lo hace
-     el backend — se hace acá en el navegador, comparando por igualdad
-     exacta (sin importar mayúsculas) el campo "nombre" contra lo elegido
-     en el selector. Usamos igualdad exacta y no "contiene" porque nombres
-     como "Triple" y "Suite Triple" comparten palabras, y con coincidencia
-     parcial se mezclarían entre sí.
-
-     SUPUESTO A CONFIRMAR con tu compañero: asumimos que "nombre" es el
-     TIPO/categoría de habitación (ej: "Doble"), no un nombre único por
-     habitación individual. Si es distinto, avisame y ajusto el filtro.
+     Para cambiar el número del hotel, editá WHATSAPP_NUMBER (con código de
+     país, sin "+" ni espacios. Celular: 54 + 9 + código de área + número
+     (ej: 5493835505267). Fijo: 54 + código de área + número, sin el 9.
   ========================================================================= */
 
-  const WHATSAPP_NUMBER = '5493835123456'; // reemplazar por el número real
-  const API_BASE_URL = 'http://localhost:5257'; // reemplazar por la URL pública cuando esté en producción
-
-  async function getAvailability(checkin, checkout, roomType) {
-    const res = await fetch(`${API_BASE_URL}/api/reservas/consultar-disponibilidad`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        FechaIngreso: checkin,
-        FechaEgreso: checkout
-      })
-    });
-
-    if (!res.ok) throw new Error('Error al consultar disponibilidad');
-
-    const data = await res.json();
-
-    // Normalizamos los nombres de campo del backend (nombre, precioPorNoche,
-    // capacidad, etc.) a los que usa el resto del código (name, price, capacity).
-    let rooms = data.map(r => ({
-      id: r.id ?? r.Id,
-      name: r.nombre ?? r.Nombre,
-      capacity: r.capacidad ?? r.Capacidad,
-      price: r.precioPorNoche ?? r.PrecioPorNoche,
-      piso: r.piso ?? r.Piso,
-      numero: r.numero ?? r.Numero,
-      description: r.descripcion ?? r.Descripcion,
-      available: true // el backend ya solo devuelve las habitaciones libres
-    }));
-
-    // Filtro por tipo de habitación, hecho acá porque el backend no lo soporta.
-    if (roomType) {
-      rooms = rooms.filter(r => (r.name || '').trim().toLowerCase() === roomType.trim().toLowerCase());
-    }
-
-    return rooms;
-  }
+  const WHATSAPP_NUMBER = '5493835505267'; // WhatsApp del hotel: 3835 50-5267 (formato internacional, sin +)
 
   function formatDate(dateStr) {
     const d = new Date(dateStr + 'T00:00:00');
@@ -962,15 +867,47 @@
     return d.toLocaleDateString(locale, { day: '2-digit', month: '2-digit', year: 'numeric' });
   }
 
-  function buildWhatsappMessage(room, checkin, checkout) {
+  function nightsBetween(checkin, checkout) {
+    const a = new Date(checkin + 'T00:00:00');
+    const b = new Date(checkout + 'T00:00:00');
+    return Math.round((b - a) / 86400000);
+  }
+
+  // Arma el mensaje según idioma y tipo de habitación elegido.
+  // En inglés, el tipo de habitación se escribe también en español (entre
+  // paréntesis) para que quien atiende en el hotel lo entienda sin dudas.
+  function buildWhatsappMessage(checkin, checkout, roomValue) {
     const isEn = window.currentLang === 'en';
-    const habitacion = room.numero
-      ? `${room.name} (${isEn ? 'room' : 'hab.'} ${room.numero})`
-      : room.name;
-    const msg = isEn
-      ? `Hi! I'd like to book the ${habitacion} room from ${formatDate(checkin)} to ${formatDate(checkout)}.`
-      : `Hola! Quiero reservar la habitación ${habitacion} desde el ${formatDate(checkin)} hasta el ${formatDate(checkout)}.`;
-    return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
+    const nights = nightsBetween(checkin, checkout);
+    const dIn = formatDate(checkin);
+    const dOut = formatDate(checkout);
+
+    let esLabel = '', enLabel = '';
+    if (roomValue) {
+      const opt = roomTypeSelect.options[roomTypeSelect.selectedIndex];
+      const entry = TRANSLATIONS[opt.getAttribute('data-i18n')];
+      esLabel = entry ? entry.es : opt.textContent.trim();
+      enLabel = entry ? entry.en : esLabel;
+    }
+
+    if (isEn) {
+      const nightsTxt = `${nights} ${nights === 1 ? 'night' : 'nights'}`;
+      if (!roomValue) {
+        return `Hi! I'd like to check availability from ${dIn} to ${dOut} (${nightsTxt}). Any room type works for me.`;
+      }
+      const label = enLabel !== esLabel ? `${enLabel} (${esLabel})` : enLabel;
+      const isSuite = roomValue.startsWith('suite');
+      const what = roomValue === 'departamento' ? `an ${label}` : isSuite ? `a ${label}` : `a ${label} room`;
+      return `Hi! I'd like to check availability for ${what} from ${dIn} to ${dOut} (${nightsTxt}).`;
+    }
+
+    const nightsTxt = `${nights} ${nights === 1 ? 'noche' : 'noches'}`;
+    if (!roomValue) {
+      return `Hola! Quiero consultar disponibilidad desde el ${dIn} hasta el ${dOut} (${nightsTxt}). Me sirve cualquier tipo de habitación.`;
+    }
+    const isSuite = roomValue.startsWith('suite');
+    const what = roomValue === 'departamento' ? `un ${esLabel}` : isSuite ? `una ${esLabel}` : `una habitación ${esLabel}`;
+    return `Hola! Quiero consultar disponibilidad de ${what} desde el ${dIn} hasta el ${dOut} (${nightsTxt}).`;
   }
 
   const checkinInput = document.getElementById('checkin');
@@ -978,12 +915,9 @@
   const roomTypeSelect = document.getElementById('room-type');
   const checkBtn = document.getElementById('check-btn');
   const errorEl = document.getElementById('booking-error');
-  const loadingEl = document.getElementById('booking-loading');
-  const resultsEl = document.getElementById('booking-results');
-  const resultsHeadEl = document.getElementById('booking-results-head');
-  const roomGridEl = document.getElementById('room-grid');
 
-  const today = new Date().toISOString().split('T')[0];
+  // Fecha mínima = hoy, según la hora local del visitante (no la UTC).
+  const today = new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().split('T')[0];
   checkinInput.min = today;
   checkoutInput.min = today;
 
@@ -991,102 +925,40 @@
     checkoutInput.min = checkinInput.value;
   });
 
-  function renderRooms(rooms, checkin, checkout) {
-    roomGridEl.innerHTML = '';
-    const isEn = window.currentLang === 'en';
-
-    if (rooms.length === 0) {
-      const msg = isEn
-        ? "We couldn't find available rooms for those dates."
-        : 'No encontramos habitaciones disponibles para esas fechas.';
-      roomGridEl.innerHTML = `<p style="color:var(--dusk-soft); font-size:0.92rem;">${msg}</p>`;
-      return;
-    }
-
-    rooms.forEach(room => {
-      const card = document.createElement('div');
-      card.className = 'room-card';
-
-      const guestWord = isEn
-        ? (room.capacity === 1 ? 'guest' : 'guests')
-        : (room.capacity === 1 ? 'persona' : 'personas');
-
-      const detalle = room.numero
-        ? (isEn
-            ? `Room ${room.numero}${room.piso ? ' · Floor ' + room.piso : ''} · Fits ${room.capacity} ${guestWord}.`
-            : `Habitación ${room.numero}${room.piso ? ' · Piso ' + room.piso : ''} · Capacidad para ${room.capacity} ${guestWord}.`)
-        : (isEn
-            ? `Fits ${room.capacity} ${guestWord}.`
-            : `Capacidad para ${room.capacity} ${guestWord}.`);
-
-      const badgeText = isEn ? 'Available' : 'Disponible';
-      const pricePrefix = isEn ? 'From $' : 'Desde $';
-      const priceSuffix = isEn ? '/ night' : '/ noche';
-      const priceLocale = isEn ? 'en-US' : 'es-AR';
-
-      card.innerHTML = `
-        <div class="room-card-top">
-          <h4>${room.name}</h4>
-          <span class="badge available">${badgeText}</span>
-        </div>
-        <p class="desc">${detalle}</p>
-        <div class="room-price">${pricePrefix}${Number(room.price).toLocaleString(priceLocale)} ${priceSuffix}</div>
-      `;
-
-      const link = document.createElement('a');
-      link.className = 'btn btn-primary';
-      link.href = buildWhatsappMessage(room, checkin, checkout);
-      link.target = '_blank';
-      link.rel = 'noopener';
-      link.textContent = isEn ? 'Book via WhatsApp' : 'Reservar por WhatsApp';
-      card.appendChild(link);
-
-      roomGridEl.appendChild(card);
-    });
+  function showError(esText, enText) {
+    errorEl.textContent = window.currentLang === 'en' ? enText : esText;
+    errorEl.classList.add('show');
   }
 
-  checkBtn.addEventListener('click', async () => {
+  checkBtn.addEventListener('click', () => {
     const checkin = checkinInput.value;
     const checkout = checkoutInput.value;
-    const roomType = roomTypeSelect.value;
-    const isEn = window.currentLang === 'en';
+    const roomValue = roomTypeSelect.value;
 
     errorEl.classList.remove('show');
-    resultsEl.classList.remove('show');
 
     if (!checkin || !checkout) {
-      errorEl.textContent = isEn
-        ? 'Fill in the check-in and check-out dates to search.'
-        : 'Completá la fecha de ingreso y la fecha de egreso para consultar.';
-      errorEl.classList.add('show');
+      showError(
+        'Completá la fecha de ingreso y la fecha de egreso para consultar.',
+        'Fill in the check-in and check-out dates to continue.'
+      );
       return;
     }
 
     if (checkout <= checkin) {
-      errorEl.textContent = isEn
-        ? 'The check-out date must be after the check-in date.'
-        : 'La fecha de egreso tiene que ser posterior a la fecha de ingreso.';
-      errorEl.classList.add('show');
+      showError(
+        'La fecha de egreso tiene que ser posterior a la fecha de ingreso.',
+        'The check-out date must be after the check-in date.'
+      );
       return;
     }
 
-    loadingEl.classList.add('show');
-    checkBtn.disabled = true;
+    const msg = buildWhatsappMessage(checkin, checkout, roomValue);
+    const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
 
-    try {
-      const rooms = await getAvailability(checkin, checkout, roomType);
-      resultsHeadEl.textContent = `${formatDate(checkin)} — ${formatDate(checkout)}`;
-      renderRooms(rooms, checkin, checkout);
-      resultsEl.classList.add('show');
-    } catch (err) {
-      errorEl.textContent = isEn
-        ? 'There was a problem checking availability. Please try again.'
-        : 'Hubo un problema al consultar disponibilidad. Probá de nuevo.';
-      errorEl.classList.add('show');
-    } finally {
-      loadingEl.classList.remove('show');
-      checkBtn.disabled = false;
-    }
+    // Abre WhatsApp en otra pestaña; si el navegador la bloquea, usa la misma.
+    const win = window.open(url, '_blank');
+    if (win) { win.opener = null; } else { window.location.href = url; }
   });
 
   /* =========================================================================
@@ -1296,8 +1168,8 @@
     booking_eyebrow: { es: 'Disponibilidad', en: 'Availability' },
     booking_title: { es: 'Consultá y reservá en un paso', en: 'Check and book in one step' },
     booking_lead: {
-      es: 'Elegí las fechas y el tipo de habitación. Si está disponible, te llevamos directo a WhatsApp con el mensaje ya armado.',
-      en: "Pick your dates and room type. If it's available, we'll take you straight to WhatsApp with the message ready to send."
+      es: 'Elegí las fechas y el tipo de habitación, y te llevamos directo a WhatsApp con el mensaje ya armado.',
+      en: "Pick your dates and room type, and we'll take you straight to WhatsApp with the message ready to send."
     },
     label_checkin: { es: 'Fecha de ingreso', en: 'Check-in date' },
     label_checkout: { es: 'Fecha de egreso', en: 'Check-out date' },
@@ -1312,8 +1184,6 @@
     opt_suite_mat: { es: 'Suite Matrimonial', en: 'Queen Suite' },
     opt_suite_triple: { es: 'Suite Triple', en: 'Triple Suite' },
     btn_check: { es: 'Consultar disponibilidad', en: 'Check availability' },
-    error_incomplete: { es: 'Completá la fecha de ingreso y la fecha de egreso para consultar.', en: 'Fill in the check-in and check-out dates to search.' },
-    loading_text: { es: 'Consultando disponibilidad...', en: 'Checking availability...' },
 
     cta_title: { es: '¿Preferís escribirnos directo?', en: 'Prefer to message us directly?' },
     cta_lead: { es: 'También podés mandarnos un mensaje sin pasar por el buscador de arriba. Te respondemos enseguida.', en: 'You can also just send us a message without using the search above. We reply right away.' },
@@ -1322,7 +1192,8 @@
     reviews_title: { es: '¿Ya nos visitaste?', en: 'Have you stayed with us?' },
     reviews_lead: { es: 'Tu opinión nos importa. Contanos cómo fue tu estadía y ayudanos a mejorar para tu próxima visita.', en: 'Your feedback matters to us. Tell us how your stay was and help us improve for your next visit.' },
     reviews_btn_google: { es: 'Dejar mi opinión en Google', en: 'Leave a review on Google' },
-    reviews_btn_wa: { es: 'Escribir por WhatsApp', en: 'Message us on WhatsApp' }
+    reviews_btn_wa: { es: 'Escribir por WhatsApp', en: 'Message us on WhatsApp' },
+    review_source: { es: 'Reseña de Google', en: 'Google review' }
   };
 
   window.currentLang = localStorage.getItem('hotelplaza_lang') || 'es';
@@ -1343,6 +1214,11 @@
     document.querySelectorAll('[data-alt-es]').forEach(img => {
       const alt = lang === 'en' ? img.getAttribute('data-alt-en') : img.getAttribute('data-alt-es');
       if (alt) img.alt = alt;
+    });
+
+    // Etiquetas de accesibilidad de los puntos del carrusel
+    document.querySelectorAll('.carousel-dots .dot').forEach((dot, i) => {
+      dot.setAttribute('aria-label', (lang === 'en' ? 'Image ' : 'Imagen ') + (i + 1));
     });
 
     // Links de WhatsApp con mensaje pre-armado
