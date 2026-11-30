@@ -6,8 +6,7 @@
 <title>Hotel Plaza — Andalgalá, Catamarca</title>
 <meta name="description" content="Hotel Plaza en Andalgalá, Catamarca. Habitaciones cómodas, desayuno, cochera y pileta en el centro de la ciudad. Consultá disponibilidad y reservá por WhatsApp.">
 <meta name="theme-color" content="#D8BF93">
-<!-- Vista previa al compartir el link (WhatsApp, Facebook, etc.).
-     Si cambia el dominio de la página, actualizar las 2 URLs de abajo. -->
+<!-- Vista previa al compartir el link (WhatsApp, Facebook, etc.).-->
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_AR">
 <meta property="og:title" content="Hotel Plaza — Andalgalá, Catamarca">
@@ -554,19 +553,7 @@
 <section class="about" id="nosotros">
   <div class="wrap about-grid">
     <div class="about-art fade-up">
-      <!--
-        CARRUSEL DE IMÁGENES
-        ---------------------------------------------------------------
-        Las 6 fotos viven como archivos aparte en la carpeta images/
-        (foto1.jpg a foto6.jpg), al lado de este index.html. Para que
-        se vean, esa carpeta tiene que viajar siempre junto al HTML
-        (por ejemplo, subiendo ambos juntos a Netlify Drop, o
-        arrastrando la carpeta completa del proyecto).
-
-        Para cambiar una foto: reemplazá el archivo dentro de images/
-        manteniendo el mismo nombre (foto1.jpg, foto2.jpg, etc.) — no
-        hace falta tocar el HTML ni el JS.
-      -->
+      <!----------  CARRUSEL DE IMÁGENES  ---------->
       <div class="carousel" id="about-carousel">
         <div class="carousel-slide active">
           <img src="images/foto1.jpg" data-alt-es="Fachada del Hotel Plaza en Andalgalá" data-alt-en="Front of Hotel Plaza in Andalgalá" alt="Fachada del Hotel Plaza en Andalgalá">
@@ -749,24 +736,6 @@
     <h2 class="fade-up" data-i18n="reviews_title">¿Ya nos visitaste?</h2>
     <p class="fade-up" data-i18n="reviews_lead">Tu opinión nos importa. Contanos cómo fue tu estadía y ayudanos a mejorar para tu próxima visita.</p>
     <div class="reviews-ctas fade-up">
-      <!--
-        Este link usa el identificador único del Hotel Plaza Andalgalá en
-        Google (el mismo que aparece en su URL de Maps, en el patrón
-        "0x...:0x..."), con un parámetro extra ("!9m1!1b1") que abre
-        directamente la pestaña de "Opiniones" en vez de la de
-        "Descripción general" — así la persona ve el botón "Escribir
-        una reseña" de entrada, sin tener que buscarlo.
-
-        Este identificador es permanente (Google lo garantiza así), o
-        sea que no hace falta rehacer este link con el tiempo.
-
-        Si algún día hay que rehacerlo de todos modos: compartir la
-        ficha del hotel desde Google Maps (botón "Compartir" → "Copiar
-        enlace"), abrir ese link y copiar el texto que aparece entre
-        "!1s" y el siguiente "!" en la URL resultante (el patrón
-        "0x...:0x..."), y pegarlo en este molde:
-        https://www.google.com/maps/place//data=!4m4!3m3!1sAQUI_EL_ID!9m1!1b1
-      -->
       <a class="btn btn-primary" href="https://www.google.com/maps/place//data=!4m4!3m3!1s0x9421140eab5ba187:0xe31b1ecc2a6dce32!9m1!1b1" target="_blank" rel="noopener">
         <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
         <span data-i18n="reviews_btn_google">Dejar mi opinión en Google</span>
@@ -849,14 +818,9 @@
   /* =========================================================================
      CONSULTA POR WHATSAPP
      -------------------------------------------------------------------------
-     No hay backend ni consulta de disponibilidad real: el formulario arma un
-     mensaje de WhatsApp personalizado con lo que eligió el huésped (fechas y
-     tipo de habitación) y abre el chat del hotel con el texto ya escrito.
+     El formulario arma un mensaje de WhatsApp personalizado con lo que eligió el huésped
+     (fechas y tipo de habitación) y abre el chat del hotel con el texto ya escrito. 
      El hotel responde con la disponibilidad.
-
-     Para cambiar el número del hotel, editá WHATSAPP_NUMBER (con código de
-     país, sin "+" ni espacios. Celular: 54 + 9 + código de área + número
-     (ej: 5493835505267). Fijo: 54 + código de área + número, sin el 9.
   ========================================================================= */
 
   const WHATSAPP_NUMBER = '5493835505267'; // WhatsApp del hotel: 3835 50-5267 (formato internacional, sin +)
@@ -876,6 +840,7 @@
   // Arma el mensaje según idioma y tipo de habitación elegido.
   // En inglés, el tipo de habitación se escribe también en español (entre
   // paréntesis) para que quien atiende en el hotel lo entienda sin dudas.
+     
   function buildWhatsappMessage(checkin, checkout, roomValue) {
     const isEn = window.currentLang === 'en';
     const nights = nightsBetween(checkin, checkout);
@@ -963,9 +928,7 @@
 
   /* =========================================================================
      CARRUSEL DE IMÁGENES (sección "Nosotros")
-     Cambia de slide automáticamente cada 5 segundos. Detecta solo los
-     .carousel-slide / .dot que haya dentro de #about-carousel, así que
-     podés agregar o quitar slides sin tocar este script.
+     Cambia de slide automáticamente cada 5 segundos.
   ========================================================================= */
   (function initCarousel() {
     const carousel = document.getElementById('about-carousel');
@@ -1015,9 +978,7 @@
      PALABRA DINÁMICA DEL TÍTULO PRINCIPAL
      Efecto "máquina de escribir": tipea la palabra letra por letra, la
      deja un rato en pantalla, la borra letra por letra, y pasa a la
-     siguiente. Para agregar/quitar palabras, editá el array HERO_VERBS.
-     Para ajustar la velocidad, tocá TYPE_SPEED_MS, ERASE_SPEED_MS y
-     PAUSE_MS de abajo.
+     siguiente. 
   ========================================================================= */
   (function initHeroVerb() {
     const el = document.getElementById('hero-verb');
@@ -1096,10 +1057,6 @@
        "href" con el mensaje pre-armado en el idioma correspondiente.
      - Recuerda la elección del visitante en este navegador (localStorage),
        así que si vuelve a entrar más tarde ve el mismo idioma que eligió.
-
-     Para agregar una palabra nueva a traducir en el futuro: agregarle
-     data-i18n="una_clave_nueva" al elemento en el HTML, y sumar esa
-     misma clave con su texto en español e inglés acá abajo.
   ========================================================================= */
   const TRANSLATIONS = {
     nav_about: { es: 'Nosotros', en: 'About' },
